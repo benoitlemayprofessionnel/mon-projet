@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ben — Projets & apprentissages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --text: #1d1b18;
+      --muted: #6b665d;
+      --line: #e6e1d6;
+      --accent: #d9622b;
+      --accent-soft: #fbe7dc;
+      --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141311;
+        --surface: #1d1b18;
+        --text: #f2efe8;
+        --muted: #a39d92;
+        --line: #2e2b26;
+        --accent: #f08a54;
+        --accent-soft: #3a2519;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+        color-scheme: dark;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding-inline: 24px; }
+
+    /* Navigation */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .logo { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.25rem; text-decoration: none; color: var(--text); }
+    .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+    nav a.link { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 500; transition: color .2s; }
+    nav a.link:hover { color: var(--text); }
+
+    /* Hero */
+    .hero { padding-block: 96px 72px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .82rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { opacity: .35; } }
+    h1 {
+      font-family: "Fraunces", Georgia, serif; font-weight: 700;
+      font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1.05; letter-spacing: -.02em;
+      margin: 22px 0 18px;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 580px; margin: 0; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 10px;
+      font-weight: 600; font-size: .95rem; text-decoration: none; transition: transform .15s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { border: 1px solid var(--line); color: var(--text); background: var(--surface); }
+
+    /* Sections */
+    section { padding-block: 56px; }
+    .section-head { margin-bottom: 28px; }
+    h2 { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 2rem; margin: 0 0 6px; letter-spacing: -.01em; }
+    .section-head p { color: var(--muted); margin: 0; }
+
+    /* Projets */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 24px; box-shadow: var(--shadow);
+      transition: transform .2s, border-color .2s;
+      display: flex; flex-direction: column;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card .icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 1.35rem;
+      background: var(--accent-soft); margin-bottom: 16px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .card p { margin: 0 0 16px; color: var(--muted); font-size: .95rem; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .76rem; font-weight: 500; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+    .status { font-size: .78rem; font-weight: 600; margin-bottom: 12px; color: var(--accent); }
+
+    /* Apprentissage */
+    .learn { display: grid; gap: 14px; }
+    .learn-item {
+      display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px;
+    }
+    .learn-item h3 { margin: 0; font-size: 1.02rem; }
+    .learn-item .pct { font-weight: 600; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .learn-item p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .92rem; }
+    .bar { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: 8px; }
+    .bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+
+    footer { border-top: 1px solid var(--line); padding-block: 32px; color: var(--muted); font-size: .9rem; margin-top: 40px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    /* Apparition au scroll */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .bar span { transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 560px) {
+      nav ul { gap: 14px; }
+      .hero { padding-block: 64px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a href="#" class="logo">Ben<span>.</span></a>
+      <ul>
+        <li><a class="link" href="#projets">Projets</a></li>
+        <li><a class="link" href="#apprentissage">J'apprends</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero wrap">
+    <span class="eyebrow">En train de construire</span>
+    <h1>Salut, moi c'est <em>Ben</em>.</h1>
+    <p class="lead">J'explore ce qu'on peut créer avec Claude : des petits outils, des automatisations et des idées qui deviennent du code. Voici où j'en suis.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#projets">Voir mes projets</a>
+      <a class="btn btn-ghost" href="#apprentissage">Ce que j'apprends</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="projets" class="wrap">
+      <div class="section-head reveal">
+        <h2>Mes projets sur Claude</h2>
+        <p>Ce que je construis avec Claude et Claude Code.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="icon">🌐</div>
+          <div class="status">● En ligne</div>
+          <h3>Ma page perso</h3>
+          <p>Cette page ! Créée avec Claude Code, en un seul fichier HTML, sans framework.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Claude Code</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="icon">⚙️</div>
+          <div class="status">● En cours</div>
+          <h3>Automatisations du quotidien</h3>
+          <p>Des scripts pour trier mes fichiers, résumer mes notes et gagner du temps sur les tâches répétitives.</p>
+          <div class="tags"><span class="tag">Scripts</span><span class="tag">Productivité</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="icon">💡</div>
+          <div class="status">● Idée</div>
+          <h3>Assistant sur mesure</h3>
+          <p>Un petit assistant basé sur l'API Claude, adapté à mes besoins et à ma façon de travailler.</p>
+          <div class="tags"><span class="tag">API Claude</span><span class="tag">Agents</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="apprentissage" class="wrap">
+      <div class="section-head reveal">
+        <h2>Ce que j'apprends en ce moment</h2>
+        <p>Mes chantiers d'apprentissage, et où j'en suis.</p>
+      </div>
+      <div class="learn">
+        <div class="learn-item reveal">
+          <h3>Claude Code</h3><span class="pct">60 %</span>
+          <p>Travailler avec un agent dans le terminal : demander, relire, itérer.</p>
+          <div class="bar"><span data-w="60"></span></div>
+        </div>
+        <div class="learn-item reveal">
+          <h3>Git &amp; GitHub</h3><span class="pct">40 %</span>
+          <p>Commits, branches, et garder un historique propre de mes projets.</p>
+          <div class="bar"><span data-w="40"></span></div>
+        </div>
+        <div class="learn-item reveal">
+          <h3>HTML &amp; CSS</h3><span class="pct">50 %</span>
+          <p>Comprendre la structure d'une page et la rendre belle et responsive.</p>
+          <div class="bar"><span data-w="50"></span></div>
+        </div>
+        <div class="learn-item reveal">
+          <h3>Bien formuler mes demandes</h3><span class="pct">70 %</span>
+          <p>Donner le bon contexte à Claude pour obtenir exactement ce que je veux.</p>
+          <div class="bar"><span data-w="70"></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Ben</span>
+      <span>Fait avec ☕ et Claude</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('visible');
+        const bar = e.target.querySelector('.bar span');
+        if (bar) bar.style.width = bar.dataset.w + '%';
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
